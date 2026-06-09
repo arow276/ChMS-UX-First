@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucid — Dream Interpretation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="stars" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-moon" aria-hidden="true">☾</span>
+      <h1>Lucid</h1>
+    </div>
+    <p class="tagline">Write down your dream. Discover what it might mean.</p>
+  </header>
+
+  <main>
+    <!-- ===== Dream entry ===== -->
+    <section class="card" id="entry-card">
+      <h2>Tell me your dream</h2>
+      <form id="dream-form">
+        <label for="dream-title" class="field-label">Title <span class="optional">(optional)</span></label>
+        <input type="text" id="dream-title" placeholder="e.g. Flying over my childhood home" maxlength="120" />
+
+        <label for="dream-text" class="field-label">Your dream</label>
+        <textarea id="dream-text" rows="7" required
+          placeholder="Describe everything you remember — places, people, animals, colors, feelings… The more detail, the richer the interpretation."></textarea>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="dream-mood" class="field-label">How did you feel when you woke up?</label>
+            <select id="dream-mood">
+              <option value="">— Choose a feeling —</option>
+              <option value="peaceful">😌 Peaceful</option>
+              <option value="happy">😊 Happy</option>
+              <option value="curious">🤔 Curious</option>
+              <option value="confused">😵‍💫 Confused</option>
+              <option value="anxious">😟 Anxious</option>
+              <option value="scared">😨 Scared</option>
+              <option value="sad">😢 Sad</option>
+              <option value="angry">😠 Angry</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dream-lens" class="field-label">Interpretation lens</label>
+            <select id="dream-lens">
+              <option value="balanced">🔮 Balanced (all lenses)</option>
+              <option value="jungian">🌗 Jungian — archetypes &amp; the self</option>
+              <option value="freudian">🛋️ Freudian — desires &amp; the unconscious</option>
+              <option value="practical">🧭 Practical — everyday life</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="interpret-btn">
+          <span class="btn-icon">✦</span> Interpret my dream
+        </button>
+      </form>
+    </section>
+
+    <!-- ===== Interpretation result ===== -->
+    <section class="card hidden" id="result-card" aria-live="polite">
+      <div class="result-header">
+        <h2 id="result-title">Your interpretation</h2>
+        <button class="btn-ghost" id="save-btn" title="Save to journal">💾 Save to journal</button>
+      </div>
+
+      <div id="tone-section" class="result-block">
+        <h3>Emotional landscape</h3>
+        <div id="tone-bars"></div>
+        <p id="tone-summary"></p>
+      </div>
+
+      <div id="symbols-section" class="result-block">
+        <h3>Symbols found in your dream</h3>
+        <div id="symbol-list"></div>
+      </div>
+
+      <div id="narrative-section" class="result-block">
+        <h3>What it may mean</h3>
+        <div id="narrative"></div>
+      </div>
+
+      <div id="questions-section" class="result-block">
+        <h3>Questions to sit with</h3>
+        <ul id="reflection-questions"></ul>
+      </div>
+
+      <p class="disclaimer">Dream interpretation is reflective, not predictive. Treat this as a mirror for self-exploration — only you know what your dream truly means.</p>
+    </section>
+
+    <!-- ===== Journal ===== -->
+    <section class="card" id="journal-card">
+      <div class="result-header">
+        <h2>Dream journal</h2>
+        <input type="search" id="journal-search" placeholder="Search your dreams…" />
+      </div>
+      <div id="journal-stats"></div>
+      <div id="journal-list">
+        <p class="empty-note">No dreams saved yet. Interpret a dream and save it to start your journal.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>☾ Lucid — your dreams stay on your device; nothing is sent anywhere.</p>
+  </footer>
+
+  <script src="symbols.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
